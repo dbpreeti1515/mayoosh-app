@@ -29,4 +29,5 @@ class GradientText extends StatelessWidget {
       ),
     );
   }
+
 }

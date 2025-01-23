@@ -5,6 +5,7 @@ class AppImages {
   static  String vector_book = '$onBoarding/vector_book.png';
   static  String vector_track = '$onBoarding/vector_track.png';
   static  String faded_cloud = '$onBoarding/faded_cloud.png';
+  static  String user = '$onBoarding/user.png';
 
 
 

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:morp_app/constants/app_svgs.dart';
+import 'package:morp_app/utils/components/texts/my_poppin_rich_text.dart';
 
+import '../../../../constants/app_sizer.dart';
+import '../../../../utils/components/custom_image_view.dart';
 import '../../../../utils/components/texts/my_poppins_text.dart';
 import 'chat_screen.dart';
 import 'dashboard_screen.dart';
@@ -350,11 +353,8 @@ class HomeScreen extends StatelessWidget {
                       //     MaterialPageRoute(
                       //         builder: (context) => ProfileScreen()));
                     },
-                    child: const CircleAvatar(
-                      backgroundImage: NetworkImage(
-                          'https://picsum.photos/id/237/200/300'),
-                      radius: 20,
-                    ),
+                    child: CustomeImageview(imageUrl: "https://picsum.photos/id/237/200/300"),
+
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -369,9 +369,7 @@ class HomeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
 
                       children: [
-                        MyPoppinText18Bold(
-                         text:  "Hello, Kiara",//
-                        ),
+                        MyPoppinRichText(firstText: "Hello, ", highlightedText: "Kiara", ),
                         Row(
                           children: [
                             MyPoppinText14(
@@ -380,7 +378,7 @@ class HomeScreen extends StatelessWidget {
                                   : location,
                               color: Colors.grey,
                             ),
-                             Icon(
+                             const Icon(
                               Icons.arrow_drop_down,
                               size: 20,
                               color: Colors.grey,
@@ -389,9 +387,8 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-
                 ),
-                const Spacer(),
+                const Spacer(),//
                 IconButton(
                   onPressed: () {
                     Navigator.push(
@@ -446,7 +443,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
+
                 IconButton(
                   onPressed: () {
                     Navigator.push(
@@ -455,6 +452,7 @@ class HomeScreen extends StatelessWidget {
                             builder: (context) => ChatScreen()));
                   },
                   icon: Stack(
+
                     clipBehavior: Clip
                         .none, // Ensures overlay elements outside bounds are visible
                     children: [
@@ -484,25 +482,21 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(
-                height: 20),
-            const Text(
-              "Our Services",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
+             SizedBox(
+                height: height*0.05 ),
+            MyPoppinText20(
+             text:  "Our Services",
+               color: Colors.black,
             ),
             //   SizedBox(height: 5), // Space between text and grid
             GridView.builder(
               shrinkWrap: true, // Allow grid to shrink and fit its content
               physics:
-              const NeverScrollableScrollPhysics(), // Disable grid scrolling
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
+               NeverScrollableScrollPhysics(), // Disable grid scrolling
+              gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: height*0.05,
+                crossAxisSpacing: 8,
                 childAspectRatio: 1,
               ),
               itemCount: gridItems.length,
@@ -513,22 +507,16 @@ class HomeScreen extends StatelessWidget {
                     handleAction(item["title"]!);
                   },
                   child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius:
-                        const BorderRadius.all(Radius.circular(10)),
-                        border: Border.all(
-                          color: Colors.grey,
-                        )),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SvgPicture.asset(item['image']!, width: 80, height: 80,),
+                        SvgPicture.asset(item['image']!, width: width*0.4, height: height*0.09,),
 
                         const SizedBox(height: 8),
-                        Text(
-                          item["title"]!,
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w800),
+                        MyPoppinText16(
+                          text : item["title"]!,
+
+                          fontWeight: FontWeight.w600,
                         ),
                       ],
                     ),
@@ -537,59 +525,54 @@ class HomeScreen extends StatelessWidget {
               },
             ),
 
-            const SizedBox(height: 20),
-            const Text(
-              "How it Works ?",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: items.map((item) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Row(
-                      children: [
-                        // Circle with gradient, white circle inside, and image
-                        SvgPicture.asset(
-                          item['image']!
-                        ),
-                         SizedBox(width: 10),
+             SizedBox(height: height*0.06),
+            MyPoppinText20(
+             text :  "How it Works ?",
 
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item["heading"]!,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                item["text"]!,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
             ),
+            SizedBox(height: height*0.02,),
+            Column(
+              children: items.map((item) {
+                return Padding(
+                  padding:  EdgeInsets.symmetric(vertical: height*0.0051),
+                  child: Row(
+                    children: [
+                      // Circle with gradient, white circle inside, and image
+                      SvgPicture.asset(
+                        item['image']!
+                      ),
+                       SizedBox(width: 10),
+
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item["heading"]!,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              item["text"]!,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+            SizedBox(height: height*0.02,),
           ],
         ),
       ),

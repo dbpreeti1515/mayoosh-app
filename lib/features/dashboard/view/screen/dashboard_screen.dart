@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:morp_app/features/dashboard/view/screen/support_screen.dart';
+import 'package:morp_app/features/dashboard/view/screen/widget/custom_bottom_navigation_item.dart';
 
 import '../../bookings_screen.dart';
 import 'attandence_screen.dart';
@@ -60,77 +61,77 @@ class _DashboardScreenState extends State<DashboardScreen> {
         showSelectedLabels: false,
         showUnselectedLabels: false,
         items: [
-          buildBottomNavigationItem(0, 'assets/svgs/home.svg', "Home"),
-          buildBottomNavigationItem(1, 'assets/svgs/bookings.svg', "Bookings"),
-          buildBottomNavigationItem(2, 'assets/svgs/attendance.svg', "Attendance"),
-          buildBottomNavigationItem(3, 'assets/svgs/support.svg', "Support"),
+          buildBottomNavigationItem(0, 'assets/svgs/home.svg', "Home" , _currentIndex! , context, _selectedGradient ),
+          buildBottomNavigationItem(1, 'assets/svgs/bookings.svg', "Bookings", _currentIndex! , context, _selectedGradient ),
+          buildBottomNavigationItem(2, 'assets/svgs/attendance.svg', "Attendance", _currentIndex! , context, _selectedGradient),
+          buildBottomNavigationItem(3, 'assets/svgs/support.svg', "Support", _currentIndex! , context, _selectedGradient),
         ],
       ),
     );
   }
 
-  BottomNavigationBarItem buildBottomNavigationItem(int index, String iconPath, String label,) {
-    bool isSelected = _currentIndex == index;
-
-    return BottomNavigationBarItem(
-      icon: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          buildGradientSvgIcon(iconPath, isSelected),
-          const SizedBox(height: 4),
-          buildGradientText(label, isSelected),
-          const SizedBox(height: 4),
-          if (isSelected)
-            Container(
-              height: 2,
-              width: MediaQuery.of(context).size.width * 0.2,
-              decoration: BoxDecoration(
-                gradient: _selectedGradient,
-              ),
-            ),
-        ],
-      ),
-      label: "",
-    );
-  }
-
-  Widget buildGradientSvgIcon(String iconPath, bool isSelected) {
-    if (!isSelected) {
-      return SvgPicture.asset(
-        iconPath,
-        width: 24,
-        height: 24,
-        color: Colors.grey,
-      );
-    }
-
-    return ShaderMask(
-      shaderCallback: (bounds) => _selectedGradient.createShader(bounds),
-      child: SvgPicture.asset(
-        iconPath,
-        width: 24,
-        height: 24,
-        color: Colors.white, // Apply gradient
-      ),
-    );
-  }
-
-  Widget buildGradientText(String label, bool isSelected) {
-    if (!isSelected) {
-      return Text(
-        label,
-        style: const TextStyle(fontSize: 12, color: Colors.grey),
-      );
-    }
-
-    return ShaderMask(
-      shaderCallback: (bounds) => _selectedGradient.createShader(bounds),
-      child: Text(
-        label,
-        style: const TextStyle(fontSize: 12, color: Colors.white), // Apply gradient
-      ),
-    );
-  }
+// BottomNavigationBarItem buildBottomNavigationItem(int index, String iconPath, String label,) {
+//   bool isSelected = _currentIndex == index;
+//
+//   return BottomNavigationBarItem(
+//     icon: Column(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         buildGradientSvgIcon(iconPath, isSelected),
+//         const SizedBox(height: 4),
+//         buildGradientText(label, isSelected),
+//         const SizedBox(height: 4),
+//         if (isSelected)
+//           Container(
+//             height: 2,
+//             width: MediaQuery.of(context).size.width * 0.2,
+//             decoration: BoxDecoration(
+//               gradient: _selectedGradient,
+//             ),
+//           ),
+//       ],
+//     ),
+//     label: "",
+//   );
+// }
+//
+// Widget buildGradientSvgIcon(String iconPath, bool isSelected) {
+//   if (!isSelected) {
+//     return SvgPicture.asset(
+//       iconPath,
+//       width: 24,
+//       height: 24,
+//       color: Colors.grey,
+//     );
+//   }
+//
+//   return ShaderMask(
+//     shaderCallback: (bounds) => _selectedGradient.createShader(bounds),
+//     child: SvgPicture.asset(
+//       iconPath,
+//       width: 24,
+//       height: 24,
+//       color: Colors.white, // Apply gradient
+//     ),
+//   );
+// }
+//
+// Widget buildGradientText(String label, bool isSelected) {
+//   if (!isSelected) {
+//     return Text(
+//       label,
+//       style: const TextStyle(fontSize: 12, color: Colors.grey),
+//     );
+//   }
+//
+//   return ShaderMask(
+//     shaderCallback: (bounds) => _selectedGradient.createShader(bounds),
+//     child: Text(
+//       label,
+//       style: const TextStyle(fontSize: 12, color: Colors.white), // Apply gradient
+//     ),
+//   );
+// }
 
 }
 
