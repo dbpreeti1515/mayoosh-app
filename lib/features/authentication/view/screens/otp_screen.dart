@@ -89,7 +89,7 @@ class OtpScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 height: height * 0.07,
-                child:  CustomButton(
+                child:  CustomPrimaryButton(
                   text: "Verify",
                   onTap: controller.isButtonEnabled.value ? () => controller.handleSubmit(context) : (){},
                   isButtonEnabled: controller.isButtonEnabled,

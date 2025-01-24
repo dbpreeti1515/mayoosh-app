@@ -10,6 +10,8 @@ class MyPoppinRichText extends StatelessWidget {
   final Color? firstTextColor;
   final Color? highlightedTextColor;
   final FontWeight? fontWeight;
+  final FontWeight? fontWeight1;
+  final FontWeight? fontWeight2;
   final double? height;
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
@@ -22,6 +24,8 @@ class MyPoppinRichText extends StatelessWidget {
     this.firstTextColor,
     this.highlightedTextColor,
     this.fontWeight,
+    this.fontWeight1,
+    this.fontWeight2,
     this.height,
     this.textAlign,
     this.textDecoration,
@@ -39,7 +43,7 @@ class MyPoppinRichText extends StatelessWidget {
             text: firstText,
             style: GoogleFonts.poppins(
               fontSize: fontSize ?? AppSizer.fontSize20,
-              fontWeight: fontWeight ?? FontWeight.w600,
+              fontWeight: fontWeight ?? fontWeight1 ?? FontWeight.w600,
               color: firstTextColor ?? Colors.black,
               height: height ?? (heights > 650 ? heights / 600 : heights / 600),
               decoration: textDecoration ?? TextDecoration.none,
@@ -49,7 +53,7 @@ class MyPoppinRichText extends StatelessWidget {
             text: highlightedText,
             style: GoogleFonts.poppins(
               fontSize: fontSize ?? AppSizer.fontSize20,
-              fontWeight: fontWeight ?? FontWeight.w600,
+              fontWeight: fontWeight ?? fontWeight2 ?? FontWeight.w600,
               color: highlightedTextColor ?? AppColor.primaryColor,
               height: height ?? (heights > 650 ? heights / 600 : heights / 600),
               decoration: textDecoration ?? TextDecoration.none,

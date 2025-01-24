@@ -275,7 +275,7 @@ class SignUpScreen extends StatelessWidget {
                       SizedBox(height: height * 0.03),
 
                       // Sign Up Button
-                      CustomButton(text: "Sign Up", onTap:  controller.isButtonEnabled.value
+                      CustomPrimaryButton(text: "Sign Up", onTap:  controller.isButtonEnabled.value
                           ?() => controller.signUp(context)
                           : (){  }, isButtonEnabled: controller.isButtonEnabled),
                     ],

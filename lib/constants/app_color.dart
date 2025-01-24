@@ -3,6 +3,7 @@ import 'dart:ui';
 class AppColor {
   static const Color primaryColor = Color(0xFFFF8C00);
   static  Color primaryColorLight = Color(0xFFFF8C00).withOpacity(0.7);
+  static  Color primaryColorFaded = Color(0xFFF8F8F8);
   static const Color secondaryColor = Color(0xFFFF8C00);
   static Color onboardingColor = Color(0xFFFD8222);
   static Color onboardingSplashColor1 = Color(0xFB8322);

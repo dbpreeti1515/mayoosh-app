@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:morp_app/features/dashboard/view/screen/support_screen.dart';
 import 'package:morp_app/features/dashboard/view/screen/widget/custom_bottom_navigation_item.dart';
 
-import '../../bookings_screen.dart';
+import 'bookings_screen.dart';
 import 'attandence_screen.dart';
 import 'home_screen.dart';
 
@@ -22,7 +22,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   final List<Widget> _screens = [
     HomeScreen(),
-    const BookingsScreen(),
+     BookingsScreen(),
     const AttendanceScreen(),
     SupportScreen(),
   ];

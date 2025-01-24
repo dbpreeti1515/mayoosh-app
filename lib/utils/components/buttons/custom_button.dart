@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
-class CustomButton extends StatelessWidget {
-   CustomButton( {required this.text, required this.onTap, required this.isButtonEnabled});
+import '../../../constants/app_sizer.dart';
+
+class CustomPrimaryButton extends StatelessWidget {
+   CustomPrimaryButton( {required this.text, required this.onTap, required this.isButtonEnabled});
    final String text;
     RxBool isButtonEnabled ;
     VoidCallback onTap;
@@ -43,6 +45,41 @@ class CustomButton extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class CustomSecondaryButton extends StatelessWidget {
+  CustomSecondaryButton( {required this.text, required this.onTap});
+  final String text;
+  VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+
+    return GestureDetector(
+      onTap:  onTap ,
+      child: Container(
+        width: width * 0.35,
+        height: height * 0.04,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(width * 0.02),
+            border:  Border.all(
+              color: Colors.black26,)
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: AppSizer.fontSize14,
+              fontWeight: FontWeight.w500,
+              color: Colors.black,
             ),
           ),
         ),

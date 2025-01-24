@@ -89,7 +89,7 @@ class SignInScreen extends StatelessWidget {
                       SizedBox(height: height * 0.03),
 
 
-                      CustomButton(
+                      CustomPrimaryButton(
                         text: "Send Otp",
                         onTap: controller.isButtonEnabled.value ? () => controller.signIn(context) : (){},
                         isButtonEnabled: controller.isButtonEnabled,

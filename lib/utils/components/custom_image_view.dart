@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:morp_app/constants/app_images.dart';
 import 'package:shimmer/shimmer.dart';
 
-
 class CustomeImageview extends StatelessWidget {
-  CustomeImageview({super.key, required this.imageUrl});
+  CustomeImageview({super.key, required this.imageUrl,  this.size });
   String imageUrl;
+  double? size;
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
     return CircleAvatar(
-      radius: width * 0.068,
+      radius: size ?? width * 0.068,
       backgroundColor: Colors.grey[200],
       child: CachedNetworkImage(
         imageUrl:
