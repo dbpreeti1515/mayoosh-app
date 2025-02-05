@@ -95,7 +95,7 @@ class BookingCard extends StatelessWidget {
             isCompleted
                 ? Column(
               children: [
-                MyPoppinText14(
+                MyPoppinText(
                   text:  'Service Completed! Leave a review.',
                   fontWeight: FontWeight.w500,
                 ),

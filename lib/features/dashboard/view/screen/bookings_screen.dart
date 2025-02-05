@@ -17,7 +17,7 @@ class BookingsScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      appBar: CustomAppBar(heading: "Your Bookings", preferredHeight: width*0.07, verticalSpacing: height*0.02,),
+      appBar: CustomAppBar(title: "Your Bookings", showBackButton: false, ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.0),
         children: const [

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:morp_app/constants/route_constant.dart';
 import 'package:morp_app/features/authentication/view/screens/otp_screen.dart';
 import 'package:morp_app/features/authentication/view/screens/signin_screen.dart';
+import 'package:morp_app/features/dashboard/view/screen/maid_screen.dart';
 import 'package:morp_app/features/onboarding/view/screens/onboarding_screen.dart';
 
 import '../features/authentication/view/screens/signup_screen.dart';
@@ -19,6 +20,7 @@ class AppRouter {
     _createRoute(AppRoutes.onboarding_screen, OnboardingScreen()),
     _createRoute(AppRoutes.otp_screen, OtpScreen()),
     _createRoute(AppRoutes.dashboard_screen, DashboardScreen()),
+    _createRoute(AppRoutes.maid_screen, MaidScreen()),
   ]);
 
   static GoRoute _createRoute(String path, Widget child) {

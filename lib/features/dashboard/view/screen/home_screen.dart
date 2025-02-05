@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:morp_app/constants/app_svgs.dart';
 import 'package:morp_app/utils/components/texts/my_poppin_rich_text.dart';
 
 import '../../../../constants/app_sizer.dart';
+import '../../../../constants/route_constant.dart';
 import '../../../../utils/components/custom_image_view.dart';
 import '../../../../utils/components/texts/my_poppins_text.dart';
 import 'chat_screen.dart';
@@ -332,7 +334,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       body: SingleChildScrollView(
-        padding:  EdgeInsets.only(top: height*0.08,left: width*0.05,right: width*0.05),
+        padding:  EdgeInsets.only(top: height*0.08,left: width*0.05,right: width*0.05,bottom: 1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -372,7 +374,7 @@ class HomeScreen extends StatelessWidget {
                         MyPoppinRichText(firstText: "Hello, ", highlightedText: "Kiara", ),
                         Row(
                           children: [
-                            MyPoppinText14(
+                            MyPoppinText(
                               text: location.length > 20
                                   ? "${location.substring(0, 17)}..."
                                   : location,
@@ -488,29 +490,37 @@ class HomeScreen extends StatelessWidget {
              text:  "Our Services",
                color: Colors.black,
             ),
-            //   SizedBox(height: 5), // Space between text and grid
             GridView.builder(
               shrinkWrap: true, // Allow grid to shrink and fit its content
               physics:
                NeverScrollableScrollPhysics(), // Disable grid scrolling
               gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                mainAxisSpacing: height*0.05,
+                crossAxisCount: 2,
+                mainAxisSpacing: height*0.013,
                 crossAxisSpacing: 8,
-                childAspectRatio: 1,
+                childAspectRatio: 0.9,
               ),
               itemCount: gridItems.length,
               itemBuilder: (context, index) {
                 final item = gridItems[index];
                 return GestureDetector(
-                  onTap: () {
-                    handleAction(item["title"]!);
-                  },
+                    onTap: () {
+                      item['title']! == "Maid" ? context.push(AppRoutes.maid_screen): (){};
+                      print('------------------------- ${item['title']}');
+                    },
                   child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: Colors.black45.withOpacity(0.1),
+
+                      )
+                    ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SvgPicture.asset(item['image']!, width: width*0.4, height: height*0.09,),
+                        SvgPicture.asset(item['image']!, width: width*0.38, height: height*0.09,),
 
                         const SizedBox(height: 8),
                         MyPoppinText16(
@@ -535,39 +545,45 @@ class HomeScreen extends StatelessWidget {
               children: items.map((item) {
                 return Padding(
                   padding:  EdgeInsets.symmetric(vertical: height*0.0051),
-                  child: Row(
-                    children: [
-                      // Circle with gradient, white circle inside, and image
-                      SvgPicture.asset(
-                        item['image']!
-                      ),
-                       SizedBox(width: 10),
-
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item["heading"]!,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              item["text"]!,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ],
+                  child: GestureDetector(
+                      onTap: () {
+                        // item['title']! == "Maid" ? context.push(AppRoutes.maid_screen): (){};
+                        // print('------------------------- ${item['title']}');
+                      },
+                    child: Row(
+                      children: [
+                        // Circle with gradient, white circle inside, and image
+                        SvgPicture.asset(
+                          item['image']!
                         ),
-                      ),
+                         SizedBox(width: 10),
 
-                    ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item["heading"]!,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                item["text"]!,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                      ],
+                    ),
                   ),
                 );
               }).toList(),

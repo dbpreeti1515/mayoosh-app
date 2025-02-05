@@ -16,4 +16,5 @@ class AppRoutes {
   static const String signup_screen = '/signup_screen';
   static const String otp_screen = '/otp_screen';
   static const String dashboard_screen = '/dashboard_screen';
+  static const String maid_screen = '/maid_screen';
 }

@@ -12,7 +12,8 @@
 class AppRoutes {
   static const String initialRoute = '/';
   static const String onboarding_screen = '/onboarding_screen';
-  static const String signin_screen = '/signin_screen';//
+  static const String signin_screen = '/signin_screen';
   static const String signup_screen = '/signup_screen';
   static const String otp_screen = '/otp_screen';
+  static const String dashboard_screen = '/dashboard_screen';
 }

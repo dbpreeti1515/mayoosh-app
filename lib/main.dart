@@ -23,6 +23,7 @@ class MyApp extends StatelessWidget {
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
       title: 'Morp',
+      theme: ThemeData(scaffoldBackgroundColor: Colors.white),
     );
 
   }
