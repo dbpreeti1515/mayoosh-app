@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:morp_app/features/dashboard/view/screen/attandence_detail_screen.dart';
 import 'package:morp_app/features/dashboard/view/screen/support_screen.dart';
 import 'package:morp_app/features/dashboard/view/screen/widget/custom_bottom_navigation_item.dart';
 
@@ -23,7 +24,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
      BookingsScreen(),
-    const AttendanceScreen(),
+    AttendanceScreen(),
     SupportScreen(),
   ];
 
