@@ -484,7 +484,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-             SizedBox(
+            SizedBox(
                 height: height*0.05 ),
             MyPoppinText20(
              text:  "Our Services",

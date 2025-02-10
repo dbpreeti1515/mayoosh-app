@@ -20,7 +20,7 @@ class MaidController extends GetxController {
   };
 
   // State variables
-  var selectedFrequency = "".obs;
+  var selectedFrequency = "Weekly".obs;
   var selectedRooms = "1-2 rooms".obs;
   var selectedTime = "".obs;
   var selectedDuration = "Select duration".obs;

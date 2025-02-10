@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/material.dart';
+
 class AppColor {
   static const Color primaryColor = Color(0xFFFF8C00);
   static  Color primaryColorLight = Color(0xFFFF8C00).withOpacity(0.7);
@@ -14,4 +16,5 @@ class AppColor {
   static const Color light_grey = Color(0xFF6B6B6B);
   static const Color light = Color(0xFFC7C5B8);
   static const Color darkGrey = Color(0xFF666666);
+  static  Color custom_border_color = Colors.black45.withOpacity(0.1);
 }

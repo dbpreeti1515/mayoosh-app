@@ -164,7 +164,6 @@ class MyPoppinText extends StatelessWidget {
     this.textAlign,
     this.textDecoration,
     this.headingStyle,
-
   });
 
   @override
