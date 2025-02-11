@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class MaidController extends GetxController {
@@ -18,6 +19,8 @@ class MaidController extends GetxController {
     "special_instruction": "Any special instruction",
     "find_partner": "Find a Service Partner",
   };
+
+  TextEditingController specialInstructionController = TextEditingController();
 
   // State variables
   var selectedFrequency = "Weekly".obs;

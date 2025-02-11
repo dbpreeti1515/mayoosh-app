@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:morp_app/features/splash/view/splash_screen.dart';
+import 'constants/app_color.dart';
 import 'constants/app_routes.dart';
 import 'constants/app_sizer.dart';
 
@@ -13,6 +14,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppRes.init(context);
+
     // return const MaterialApp(
     //   home: SplashScreen(),
     // );
@@ -23,7 +25,7 @@ class MyApp extends StatelessWidget {
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
       title: 'Morp',
-      theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+      theme: ThemeData( colorScheme : ColorScheme.light(primary: AppColor.primaryColor, secondary: AppColor.secondaryColor ), scaffoldBackgroundColor: Colors.white),
     );
 
   }

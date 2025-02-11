@@ -19,4 +19,9 @@ class AppSvg {
   static  String one = 'assets/svgs/one.svg';
   static  String two = 'assets/svgs/two.svg';
   static  String three = 'assets/svgs/three.svg';
+
+  //Detail Booking svg
+  static  String chat = 'assets/svgs/chats.svg';
+  static  String contact_support = 'assets/svgs/contact_support.svg';
+
 }

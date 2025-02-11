@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:morp_app/constants/app_color.dart';
 import 'package:morp_app/constants/app_sizer.dart';
+import 'package:morp_app/constants/route_constant.dart';
 import 'package:morp_app/features/dashboard/view/screen/widget/booking_card.dart';
 import 'package:morp_app/utils/components/buttons/custom_button.dart';
 import 'package:morp_app/utils/components/custom_image_view.dart';
@@ -20,8 +22,8 @@ class BookingsScreen extends StatelessWidget {
       appBar: CustomAppBar(title: "Your Bookings", showBackButton: false, ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.0),
-        children: const [
-          BookingCard(
+        children: [
+           BookingCard(
             profileImage: 'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
             name: 'Anjali S.',
             jobTitle: 'Maid',
@@ -32,6 +34,9 @@ class BookingsScreen extends StatelessWidget {
             rating: 4.8,
             completedJobs: 152,
             isCompleted: false,
+            onTap: (){
+              context.push(AppRoutes.update_booking_screen);
+            },
           ),
           BookingCard(
             profileImage: 'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
@@ -43,9 +48,10 @@ class BookingsScreen extends StatelessWidget {
             duration: '1-2 hours',
             rating: 4.8,
             completedJobs: 152,
-            isCompleted: true,
+            isCompleted: true,//
+            onTap: (){ context.push(AppRoutes.update_nanny_screen);},
           ),
-          BookingCard(
+          const BookingCard(
             profileImage: 'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
             name: 'Anita',
             jobTitle: 'Nanny',

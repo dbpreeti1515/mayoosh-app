@@ -505,8 +505,19 @@ class HomeScreen extends StatelessWidget {
                 final item = gridItems[index];
                 return GestureDetector(
                     onTap: () {
-                      item['title']! == "Maid" ? context.push(AppRoutes.maid_screen): (){};
-                      print('------------------------- ${item['title']}');
+                      if(item['title']! == "Maid"){
+                        context.push(AppRoutes.maid_screen);
+                      }else if (item['title']! == "Cook"){
+                        context.push(AppRoutes.cook_screen);
+                      }else if (item['title']! == "Driver"){
+                        context.push(AppRoutes.driver_screen);
+                      }else if (item['title']! == "Pet"){
+                        context.push(AppRoutes.pet_screen);
+                      }else if (item['title']! == "Elderly Care"){
+                        context.push(AppRoutes.elderly_care_screen);
+                      }else{
+                        context.push(AppRoutes.nanny_screen);
+                      }
                     },
                   child: Container(
                     decoration: BoxDecoration(
